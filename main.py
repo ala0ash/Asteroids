@@ -18,10 +18,12 @@ def main():
             if event.type == pygame.QUIT:
                 return
         
+        dt = clock.tick(60) / 1000 # Convert milliseconds to seconds and cap at 60 FPS
         screen.fill("black")
+        player.update(dt)
         player.draw(screen)
         pygame.display.flip()
-        dt = clock.tick(60) / 1000 # Convert milliseconds to seconds and cap at 60 FPS
+        
 
 
 if __name__ == "__main__":
