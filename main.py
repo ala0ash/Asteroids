@@ -1,3 +1,4 @@
+import sys
 import pygame
 from constants import *
 from player import *
@@ -19,7 +20,7 @@ def main():
     Player.containers = (updatable, drawable)
     AsteroidField.containers = (updatable,)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
-    AsteroidField()
+    asteroid_field = AsteroidField()
     
     while True:
         for event in pygame.event.get():
@@ -29,6 +30,11 @@ def main():
         dt = clock.tick(60) / 1000 # Convert milliseconds to seconds and cap at 60 FPS
         screen.fill("black")
         updatable.update(dt)
+        for asteroid in asteroids:
+            if player.collision_check(asteroid):
+                print("Game Over!")
+                sys.exit()
+                return
         for sprite in drawable:
             sprite.draw(screen)
         pygame.display.flip()
