@@ -24,7 +24,8 @@ def main():
     AsteroidField.containers = (updatable,)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroid_field = AsteroidField()
-    
+    new_asteroid_collection = []
+
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -33,15 +34,23 @@ def main():
         dt = clock.tick(60) / 1000 # Convert milliseconds to seconds and cap at 60 FPS
         screen.fill("black")
         updatable.update(dt)
+
         for asteroid in asteroids:
             for shot in shots:
                 if shot.collides_with(asteroid):
-                    asteroid.kill()
+                    new_asteroids = asteroid.split()
+                    new_asteroid_collection.extend(new_asteroids)
                     shot.kill()
             if player.collides_with(asteroid):
                 print("Game Over!")
                 sys.exit()
                 return
+
+        for new_asteroid in new_asteroid_collection:
+            asteroids.add(new_asteroid)
+        
+        new_asteroid_collection = []
+
         for sprite in drawable:
             sprite.draw(screen)
         pygame.display.flip()
